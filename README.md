@@ -17,19 +17,26 @@ Aplikasi web sederhana untuk mencatat dan menampilkan patch note game. Dibangun 
 composer install
 
 # 2. Siapkan environment (lewati kalau .env sudah ada)
-copy .env.example .env
+cp .env.example .env          # Linux/macOS
+copy .env.example .env        # Windows (cmd)
 php artisan key:generate
 
 # 3. Siapkan database SQLite
-#    File database/database.sqlite biasanya sudah ada.
-#    Kalau belum: buat file kosong bernama database.sqlite di folder database/
+#    database/database.sqlite tidak ikut di repo, buat file kosong:
+touch database/database.sqlite                              # Linux/macOS
+New-Item database\database.sqlite -ItemType File -Force     # Windows PowerShell
 
-# 4. Migrate + seed data dummy
-php artisan migrate:fresh --seed
+# 4. Migrate + seed data dummy (wajib: database masih kosong)
+php artisan migrate --seed
+
+#    Untuk reset total (hapus semua data lalu seed ulang):
+#    php artisan migrate:fresh --seed
 
 # 5. Jalankan server
 php artisan serve
 ```
+
+Catatan: `npm install && npm run build` **tidak diperlukan** — semua tampilan memakai Bootstrap 5 dari CDN dan tidak ada `@vite` di view mana pun.
 
 Buka http://127.0.0.1:8000.
 

@@ -16,11 +16,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin Patch Note',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password'),
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@patchnote.test'],
+            ['name' => 'Admin Patch Note', 'password' => Hash::make('admin123')],
+        );
+
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            ['name' => 'Demo User', 'password' => Hash::make('password')],
+        );
 
         $this->call(PatchNoteSeeder::class);
     }
